@@ -8,10 +8,6 @@
 unmaintained = "all"
 yanked = "deny"
 ignore = [
-    # smartstring is unmaintained (no vulnerability). It reaches us only via
-    # rhai -> dogwood-language, and no fixed version exists. Drop this once
-    # rhai moves off it. Owner: Dogwood maintainers.
-    { id = "RUSTSEC-2026-0249", reason = "transitive via rhai; no maintained alternative upstream yet" },
     # chrono is unmaintained (no vulnerability). It reaches us only via
     # cedar-policy-core and mcp-tools-sdk -> dogwood-language, and no fixed
     # version exists. Drop this once Cedar stops pulling it in; tracked
