@@ -9,6 +9,29 @@ Two shapes are exposed:
 
 The bindings are a thin `wasm-bindgen` shell over [`dogwood-ops`](https://github.com/dogwood-policy/dogwood/tree/main/dogwood-ops), the operations the `dogwood` CLI and the other language bindings share: every report, error, the live authorizer's event contract, the input limits and the fail-closed rules come from there. This crate converts JS values, declares the TypeScript types, and turns errors into thrown `DogwoodError`s — see [Taking a new Dogwood release](#taking-a-new-dogwood-release).
 
+## Install
+
+The bindings are published to npm as [`@aws/dogwood-wasm`](https://www.npmjs.com/package/@aws/dogwood-wasm). Every version is built and published by this repository's [release workflow](.github/workflows/release.yml) and carries an npm provenance attestation; see [RELEASING.md](RELEASING.md).
+
+```bash
+npm install @aws/dogwood-wasm
+npm audit signatures   # optional: verify the provenance attestation
+```
+
+The published package targets Node.js (≥ 16) as a CommonJS module, with TypeScript declarations included. The wasm module loads synchronously when the package is first required, so no `init()` call is needed:
+
+```js
+// CommonJS
+const dw = require("@aws/dogwood-wasm");
+
+// ES modules / TypeScript
+import dw from "@aws/dogwood-wasm";
+
+const report = dw.validate(policy, actionSchema);
+```
+
+The examples below load the bindings from a local build (`./pkg/dogwood_wasm.js`); with the npm package, replace that path with `@aws/dogwood-wasm`. For browsers or bundlers, build the `bundler` or `web` target from source (see [Build](#build)).
+
 ## Layout
 
 ```
